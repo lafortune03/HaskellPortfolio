@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Haskell Helvetius</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #1a2340;
+      --gold: #c9a84c;
+      --cream: #f5f0e8;
+      --white: #ffffff;
+      --text: #2d2d2d;
+      --light-gray: #e8e4dc;
+      --shadow: rgba(26,35,64,0.12);
+      --green: #25D366;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--white);
+      border-bottom: 3px solid var(--gold);
+      padding: 28px 60px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+    .header-title h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--navy);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .header-title p {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      display: block;
+      transition: color 0.2s, background 0.2s;
+      border-radius: 2px;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: var(--white);
+      background: var(--navy);
+    }
+    nav ul li { position: relative; }
+    nav ul li .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%; left: 0;
+      background: var(--white);
+      border-top: 3px solid var(--gold);
+      min-width: 220px;
+      box-shadow: 0 8px 24px var(--shadow);
+      z-index: 200;
+    }
+    nav ul li:hover .dropdown { display: block; }
+    nav ul li .dropdown li a {
+      padding: 10px 18px;
+      font-size: 0.78rem;
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #2c3e6b 100%);
+      padding: 60px 60px 50px;
+      text-align: center;
+      color: var(--white);
+    }
+    .page-hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--white);
+    }
+    .page-hero h2 span { color: var(--gold); }
+    .page-hero-divider {
+      width: 60px; height: 3px;
+      background: var(--gold);
+      margin: 16px auto;
+    }
+    .page-hero p {
+      font-size: 0.98rem;
+      color: rgba(255,255,255,0.75);
+      font-weight: 300;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .contact-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    /* ===== INFO CARDS ===== */
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 28px;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 22px 22px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .contact-card:hover {
+      transform: translateX(6px);
+      box-shadow: 0 6px 22px var(--shadow);
+    }
+
+    .contact-card .icon-circle {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .icon-email  { background: #e8f0fe; }
+    .icon-phone  { background: #e8f5e9; }
+    .icon-whatsapp { background: #e8f5e9; }
+
+    .contact-card .card-text label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .contact-card .card-text span {
+      font-size: 0.96rem;
+      color: var(--navy);
+      font-weight: 400;
+    }
+
+    /* WhatsApp card special */
+    .contact-card.whatsapp-card {
+      border-left-color: var(--green);
+    }
+    .contact-card.whatsapp-card .card-text label { color: var(--green); }
+
+    /* ===== FORM ===== */
+    .contact-form-box {
+      background: var(--white);
+      padding: 40px 36px;
+      border-radius: 4px;
+      box-shadow: 0 4px 24px var(--shadow);
+      border-top: 4px solid var(--gold);
+    }
+    .contact-form-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .contact-form-box p {
+      font-size: 0.88rem;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--light-gray);
+      border-radius: 3px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: var(--cream);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+      background: var(--white);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 3px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 8px;
+    }
+    .btn-submit:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Success message */
+    .success-msg {
+      display: none;
+      background: #e8f5e9;
+      border-left: 4px solid #4caf50;
+      padding: 14px 18px;
+      border-radius: 2px;
+      font-size: 0.9rem;
+      color: #2e7d32;
+      margin-top: 16px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--white);
+      border-top: 3px solid var(--gold);
+      padding: 28px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    footer p { font-size: 0.82rem; color: #888; }
+    .social-links { display: flex; gap: 14px; }
+    .social-links a {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .social-links a:hover { background: var(--gold); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 860px) {
+      header { flex-direction: column; padding: 20px 24px; gap: 12px; }
+      nav ul { flex-wrap: wrap; }
+      .page-hero { padding: 40px 24px; }
+      .contact-wrapper { grid-template-columns: 1fr; padding: 40px 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 16px; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-title">
+      <h1>Haskell Helvetius</h1>
+      <p>Portafolio profesional</p>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li>
+          <a href="#">Información personal ▾</a>
+          <ul class="dropdown">
+            <li><a href="experiencia-previa.html">Experiencia previa</a></li>
+            <li><a href="experiencia-profesional.html">Experiencia profesional</a></li>
+            <li><a href="mision-filosofia.html">Declaración de misión y filosofía</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Información académica ▾</a>
+          <ul class="dropdown">
+            <li><a href="evidencias-competencias.html">Relación entre evidencias y competencias</a></li>
+            <!--<li><a href="logros.html">Logros importantes</a></li>-->
+            <li><a href="investigacion.html">Descripción de la investigación</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#">Reflexiones ▾</a>
+          <ul class="dropdown">
+            <li><a href="asuntos-personales.html">Asuntos personales</a></li>
+            <li><a href="asuntos-profesionales.html">Asuntos profesionales</a></li>
+            
+          </ul>
+        </li>
+        <li><a href="contact.html" class="active">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page hero -->
+  <div class="page-hero">
+    <h2>Contactar<span> Me</span></h2>
+    <div class="page-hero-divider"></div>
+    <p>Estoy disponible para cualquier pregunta, colaboración u oportunidad profesional.</p>
+  </div>
+
+  <!-- Main -->
+  <div class="contact-wrapper">
+
+    <!-- Left: coordonnées -->
+    <div class="contact-info">
+      <h3>Mis datos de contacto</h3>
+
+      <!-- Email -->
+      <a href="mailto:helvetiush@gmail.com" class="contact-card">
+        <div class="icon-circle icon-email">✉️</div>
+        <div class="card-text">
+          <label>Email</label>
+          <span>helvetiush@gmail.com</span>
+        </div>
+      </a>
+
+      <!-- Téléphone -->
+      <a href="tel:+50947516176" class="contact-card">
+        <div class="icon-circle icon-phone">📞</div>
+        <div class="card-text">
+          <label>Teléfono</label>
+          <span>+509 4751 6176</span>
+        </div>
+      </a>
+
+      <!-- WhatsApp -->
+      <a href="https://wa.me/+50947516176" target="_blank" class="contact-card whatsapp-card">
+        <div class="icon-circle icon-whatsapp">💬</div>
+        <div class="card-text">
+          <label>WhatsApp</label>
+          <span>+509 4751 6176</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Right: formulaire connecté Formspree -->
+    <div class="contact-form-box">
+      <h3>Enviar un mensaje a Haskell</h3>
+      <p>Rellena el formulario y me pondré en contacto con usted lo antes posible.</p>
+
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" name="nombre" placeholder="Jean" />
+          </div>
+          <div class="form-group">
+            <label>Apellido</label>
+            <input type="text" name="apellido" placeholder="Dupont" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="jean.dupont@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Asunto</label>
+          <select name="asunto">
+            <option value="">— Elige un tema —</option>
+            <option>Colaboración profesional</option>
+            <option>Pregunta académica</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea name="mensaje" placeholder="Escribe su mensaje aquí..."></textarea>
+        </div>
+
+        <button type="button" class="btn-submit" id="submitBtn" onclick="enviarFormulario()">Enviar el mensaje</button>
+
+        <div class="success-msg" id="successMsg">
+          ✅ ¡Su mensaje ha sido enviado! Le responderé pronto.
+        </div>
+        <div class="success-msg" id="errorMsg" style="display:none; background:#fdecea; border-left-color:#e53935; color:#c62828;">
+          ❌ Hubo un error. Por favor intente de nuevo.
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 by Haskell Helvetius. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#" title="#"></a>
+      <a href="#" title="#"></a>
+    </div>
+  </footer>
+
+  <script>
+    function enviarFormulario() {
+      var inputs = document.querySelectorAll('#contactForm input, #contactForm textarea, #contactForm select');
+      var allFilled = true;
+
+      inputs.forEach(function(input) {
+        if (!input.value.trim()) {
+          allFilled = false;
+          input.style.borderColor = '#e53935';
+        } else {
+          input.style.borderColor = '#4caf50';
+        }
+      });
+
+      if (!allFilled) return;
+
+      var btn = document.getElementById('submitBtn');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+
+      var data = {
+        nombre: document.querySelector('[name=nombre]').value,
+        apellido: document.querySelector('[name=apellido]').value,
+        email: document.querySelector('[name=email]').value,
+        asunto: document.querySelector('[name=asunto]').value,
+        mensaje: document.querySelector('[name=mensaje]').value
+      };
+
+      var xhr = new XMLHttpRequest();
+      xhr.open('POST', 'https://formspree.io/f/mojrpwll', true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.setRequestHeader('Accept', 'application/json');
+
+      xhr.onload = function() {
+        btn.textContent = 'Enviar el mensaje';
+        btn.disabled = false;
+        if (xhr.status === 200) {
+          document.getElementById('successMsg').style.display = 'block';
+          document.getElementById('errorMsg').style.display = 'none';
+          document.getElementById('contactForm').reset();
+          inputs.forEach(function(i) { i.style.borderColor = ''; });
+        } else {
+          document.getElementById('errorMsg').style.display = 'block';
+          document.getElementById('successMsg').style.display = 'none';
+        }
+      };
+
+      xhr.onerror = function() {
+        btn.textContent = 'Enviar el mensaje';
+        btn.disabled = false;
+        document.getElementById('errorMsg').style.display = 'block';
+      };
+
+      xhr.send(JSON.stringify(data));
+    }
+  </script>
+
+</body>
+</html>
